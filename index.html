@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登入 - 線上請假系統</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>線上請假系統</h1>
+</header>
+
+<main>
+    <div class="container">
+        <h2>系統登入</h2>
+
+        <label for="username">帳號</label>
+        <input type="text" id="username" placeholder="student 或 reviewer">
+
+        <label for="password">密碼</label>
+        <input type="password" id="password" placeholder="請輸入密碼">
+
+        <button onclick="login()">登入</button>
+
+        <p style="margin-top:15px; font-size:14px; color:#555;">
+            📌 學生帳號：student　密碼：1234<br>
+            📌 批改人帳號：reviewer　密碼：5678
+        </p>
+    </div>
+</main>
+
+<footer>
+    <p>© 2025 線上請假系統 | 若瑄製作</p>
+</footer>
+
+<script>
+function login(){
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!username || !password) {
+        alert("請輸入帳號與密碼");
+        return;
+    }
+
+    let role = "";
+    let redirectPage = "";
+
+    // 🔐 帳號與密碼驗證
+    if (username === "student" && password === "1234") {
+        role = "student";
+        redirectPage = "apply.html";
+    } 
+    else if (username === "reviewer" && password === "5678") {
+        role = "reviewer";
+        redirectPage = "review.html";
+    } 
+    else {
+        alert("帳號或密碼錯誤");
+        return;
+    }
+
+    // ✅ 儲存登入資訊
+    localStorage.setItem("loginUser", JSON.stringify({
+        username,
+        role
+    }));
+
+    // ✅ 登入成功後導向對應頁面
+    window.location.replace(redirectPage);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我要請假 - 線上請假系統</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>線上請假系統</h1>
+    <nav>
+        <a href="index.html">首頁</a>
+        <a href="apply.html" class="active" id="applyLink">我要請假</a>
+        <a href="record.html">請假紀錄</a>
+
+        <!-- ✅ 統一用 auth.js 的登出 -->
+        <button onclick="logout()"
+            style="background:none;border:none;color:white;cursor:pointer;font-size:16px;">
+            登出
+        </button>
+    </nav>
+</header>
+
+<main>
+    <div class="container">
+        <h2>請假申請表</h2>
+        <form id="leaveForm">
+            <label for="name">姓名：</label>
+            <input type="text" id="name" required readonly>
+
+            <label for="date">請假日期：</label>
+            <input type="date" id="date" required>
+
+            <label for="reason">請假原因：</label>
+            <textarea id="reason" rows="3" required></textarea>
+
+            <button type="submit">送出申請</button>
+        </form>
+        <div id="message"></div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2025 線上請假系統 | 若瑄製作</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+<script>
+    // ✅ 只能學生進入（沒權限會自動踢回 login）
+    const user = requireStudent();
+
+    // ✅ 設定導覽列顯示
+    setupNavbar();
+
+    // ✅ 自動帶入學生姓名
+    document.getElementById("name").value = user.username;
+</script>
+
+</body>
+</html>

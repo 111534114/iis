@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>請假審核 - 線上請假系統</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>線上請假系統</h1>
+    <nav>
+        <a href="index.html">首頁</a>
+
+        <!-- 批改人專用 -->
+        <a href="review.html" class="active" id="reviewLink">請假審核</a>
+
+        <!-- 統一由 auth.js 處理登出 -->
+        <button onclick="logout()"
+            style="background:none;border:none;color:white;cursor:pointer;font-size:16px;">
+            登出
+        </button>
+    </nav>
+</header>
+
+<main>
+    <div class="container">
+        <h2>請假審核（批改人專用）</h2>
+        <p id="userInfo" style="font-weight:bold;"></p>
+
+        <table id="recordTable">
+            <thead>
+                <tr>
+                    <th>姓名</th>
+                    <th>日期</th>
+                    <th>原因</th>
+                    <th>狀態</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- script.js 動態帶入 -->
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer>
+    <p>© 2025 線上請假系統 | 若瑄製作</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="auth.js"></script>
+<script>
+    // ✅ 只允許批改人進入
+    const user = requireReviewer();
+
+    // ✅ 設定導覽列顯示 & 顯示登入身分
+    setupNavbar();
+</script>
+
+</body>
+</html>
